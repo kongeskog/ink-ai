@@ -35,3 +35,7 @@ openrouter.key=sk-or-...
 ```
 
 **Don't share an APK built that way**: it contains your key. `gradle assembleRelease -PnoKey` leaves the key out even when one is set.
+
+## Licence
+
+[Apache License 2.0](LICENSE). Built with Mudita's [Mindful Design](https://github.com/mudita/MMD) library (Apache-2.0).
