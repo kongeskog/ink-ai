@@ -10,21 +10,28 @@ Ink AI is an independent project. It is not made by, affiliated with or endorsed
 - A choice of model.
 - Replies arrive whole, not word by word, to spare the screen.
 
+## Install
+
+Download the APK from the [latest release](../../releases/latest), then:
+
+```
+adb install Ink-AI-1.0.0.apk
+```
+
+The released APK has no API key in it. Open the settings (the sliders at the top right), choose **API key** and enter your own [OpenRouter key](https://openrouter.ai/keys). It is kept in the app's private storage on the phone.
+
 ## Building
 
-Ink AI needs your own OpenRouter API key, which is built into the app. Put it in `local.properties`, which is not tracked:
+```
+gradle assembleRelease
+```
+
+Needs JDK 17 and Android SDK 35 with build-tools 34. Without a `keystore.properties` (see `keystore.properties.example`), release builds are signed with the debug key.
+
+To build a key in, so the app works without the setting, put it in `local.properties`, which is not tracked:
 
 ```
 openrouter.key=sk-or-...
 ```
 
-Then:
-
-```
-gradle assembleRelease
-adb install app/build/outputs/apk/release/app-release.apk
-```
-
-Needs JDK 17 and Android SDK 35 with build-tools 34. Without a `keystore.properties` (see `keystore.properties.example`), release builds are signed with the debug key.
-
-**Don't share an APK you have built**: it contains your key.
+**Don't share an APK built that way**: it contains your key. `gradle assembleRelease -PnoKey` leaves the key out even when one is set.

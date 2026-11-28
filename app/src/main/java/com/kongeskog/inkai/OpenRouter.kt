@@ -57,6 +57,8 @@ object OpenRouter {
         }
 
     private fun request(c: HttpURLConnection, model: String, history: List<Message>): String {
+        val key = Store.key
+        if (key.isBlank()) throw ApiError("Add your OpenRouter API key in settings.")
         val system = "$SYSTEM_PROMPT Today is ${java.time.LocalDate.now()}."
         val messages = JSONArray().put(JSONObject().put("role", "system").put("content", system))
         history.takeLast(MAX_HISTORY).forEach {
@@ -80,7 +82,7 @@ object OpenRouter {
             c.connectTimeout = 20_000
             c.readTimeout = 120_000
             c.doOutput = true
-            c.setRequestProperty("Authorization", "Bearer ${BuildConfig.OPENROUTER_API_KEY}")
+            c.setRequestProperty("Authorization", "Bearer $key")
             c.setRequestProperty("Content-Type", "application/json")
             c.setRequestProperty("X-Title", "Ink AI")
             c.outputStream.use { it.write(body.toString().toByteArray()) }

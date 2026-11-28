@@ -6,11 +6,12 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
-// This app's own key, from the gitignored local.properties, so it never lives in tracked source.
+// An optional built-in key, from the gitignored local.properties, so it never lives in tracked source.
+// Without one the app asks for a key in its settings. -PnoKey leaves it out even when one is set,
+// for builds that will be shared.
 val openRouterKey: String = Properties().apply {
     rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
-}.getProperty("openrouter.key")
-    ?: throw GradleException("Set openrouter.key in ink-ai/local.properties before building Ink AI")
+}.getProperty("openrouter.key")?.takeUnless { project.hasProperty("noKey") } ?: ""
 
 android {
     namespace = "com.kongeskog.inkai"

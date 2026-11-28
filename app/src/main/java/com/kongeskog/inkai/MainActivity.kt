@@ -15,7 +15,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import com.mudita.mmd.ThemeMMD
 
-private enum class Sub { HISTORY, MODEL }
+private enum class Sub { HISTORY, MODEL, KEY }
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -47,7 +47,8 @@ private fun App() {
                 },
                 onDeleted = chat::forget,
             )
-            Sub.MODEL -> ModelScreen(::pop)
+            Sub.MODEL -> ModelScreen(::pop, onKey = { stack.add(Sub.KEY) })
+            Sub.KEY -> KeyScreen(::pop)
             null -> ChatScreen(
                 chat,
                 onHistory = { stack.add(Sub.HISTORY) },

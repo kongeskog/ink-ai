@@ -21,7 +21,7 @@ import com.mudita.mmd.components.switcher.SwitchMMD
 import com.mudita.mmd.components.text.TextMMD
 
 @Composable
-fun ModelScreen(onBack: () -> Unit) {
+fun ModelScreen(onBack: () -> Unit, onKey: () -> Unit) {
     Column(Modifier.fillMaxSize()) {
         AppBar(title = {}, onBack = onBack)
         Row(
@@ -30,6 +30,15 @@ fun ModelScreen(onBack: () -> Unit) {
         ) {
             TextMMD("Web search", Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge, maxLines = 1)
             SwitchMMD(checked = Store.webSearch, onCheckedChange = { Store.toggleWebSearch() })
+        }
+        HorizontalDividerMMD(thickness = 1.dp)
+        Row(
+            Modifier.fillMaxWidth().height(72.dp).clickable(onClick = onKey).padding(horizontal = 16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            TextMMD("API key", Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge, maxLines = 1)
+            // Says only whether there is one; the key itself is never shown outside its own page.
+            TextMMD(if (Store.key.isBlank()) "Not set" else "Set", style = MaterialTheme.typography.bodyLarge, maxLines = 1)
         }
         HorizontalDividerMMD()
         // Equal rows, dragged like the message list, so lines land in the same places.

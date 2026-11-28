@@ -36,12 +36,18 @@ object Store {
         private set
     var webSearch by mutableStateOf(false)
         private set
+    /** The OpenRouter key typed into settings; empty if none was. */
+    var apiKey by mutableStateOf("")
+        private set
+    /** The key requests are sent with: the one from settings, or failing that the one the build came with. */
+    val key get() = apiKey.ifBlank { BuildConfig.OPENROUTER_API_KEY }
 
     fun init(c: Context) {
         if (::file.isInitialized) return
         file = AtomicFile(File(c.filesDir, "conversations.json"))
         prefs = c.getSharedPreferences("ink_ai", Context.MODE_PRIVATE)
         webSearch = prefs.getBoolean("web_search", false)
+        apiKey = prefs.getString("api_key", "").orEmpty()
         prefs.getString("model", null)?.takeIf { id -> MODELS.any { it.id == id } }?.let { model = it }
         conversations = runCatching { decode(String(file.readFully())) }.getOrDefault(emptyList())
     }
@@ -49,6 +55,11 @@ object Store {
     fun toggleWebSearch() {
         webSearch = !webSearch
         prefs.edit().putBoolean("web_search", webSearch).apply()
+    }
+
+    fun saveApiKey(value: String) {
+        apiKey = value.trim()
+        prefs.edit().putString("api_key", apiKey).apply()
     }
 
     fun selectModel(id: String) {
